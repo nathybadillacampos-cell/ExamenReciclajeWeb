@@ -78,6 +78,7 @@
     <Compile Include="logica\logica_reciclaje.cs" />
     <Compile Include="logica\logica_tipo.cs" />
     <Compile Include="modelo\cls_reciclaje.cs" />
+    <Compile Include="modelo\cls_recompensa.cs" />
     <Compile Include="modelo\cls_tipo.cs" />
     <Compile Include="modelo\cls_usuario.cs" />
     <Compile Include="modelo\DBconn.cs" />

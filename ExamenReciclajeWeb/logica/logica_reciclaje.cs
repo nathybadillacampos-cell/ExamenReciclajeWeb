@@ -91,5 +91,58 @@ namespace ExamenReciclajeWeb.logica
 
             return dt;
         }
+
+        public static int CanjearRecompensa(
+            string nombre,
+            string recompensa,
+            int puntos)
+        {
+            int retorno = 0;
+
+            SqlConnection Conn = new SqlConnection();
+
+            try
+            {
+                using (Conn = DBconn.obtenerConexion())
+                {
+                    SqlCommand cmd =
+                        new SqlCommand(
+                            "sp_canjearRecompensa",
+                            Conn);
+
+                    cmd.CommandType =
+                        CommandType.StoredProcedure;
+
+                    cmd.Parameters.Add(
+                        new SqlParameter(
+                            "@nombre",
+                            nombre));
+
+                    cmd.Parameters.Add(
+                        new SqlParameter(
+                            "@recompensa",
+                            recompensa));
+
+                    cmd.Parameters.Add(
+                        new SqlParameter(
+                            "@puntosGastados",
+                            puntos));
+
+                    retorno =
+                        cmd.ExecuteNonQuery();
+                }
+            }
+            catch
+            {
+                retorno = -1;
+            }
+            finally
+            {
+                Conn.Close();
+                Conn.Dispose();
+            }
+
+            return retorno;
+        }
     }
 }
